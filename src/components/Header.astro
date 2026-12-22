@@ -1,0 +1,35 @@
+---
+import { person } from '../content/links';
+import { site } from '../content/site';
+import { linksFor } from '../lib/profile';
+import TextLink from './TextLink.astro';
+
+const onProjects = Astro.url.pathname.startsWith('/projects');
+---
+
+<header class="site-header">
+  <div class="who">
+    <span class="tile" aria-hidden="true">{person.initials}</span>
+    <span class="name">{person.name}</span>
+    {
+      onProjects ? (
+        <a class="back" href="/">
+          <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
+            <path d="M9 5H1M4.5 1.5 1 5l3.5 3.5" />
+          </svg>
+          {site.backToChat}
+        </a>
+      ) : (
+        <span class="status">{site.status}</span>
+      )
+    }
+  </div>
+  <nav aria-label={site.spoken.nav}>
+    <a href="/projects" aria-current={onProjects ? 'page' : undefined}>{site.projects}</a>
+    {
+      linksFor(['github', 'linkedin', 'cv']).map(({ label, href }) => (
+        <TextLink label={label} href={href} external />
+      ))
+    }
+  </nav>
+</header>

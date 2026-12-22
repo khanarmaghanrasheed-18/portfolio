@@ -1,0 +1,32 @@
+---
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import { person } from '../content/links';
+import { site } from '../content/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+}
+const { title = person.name } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#0f1115" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <Header />
+    <slot />
+  </body>
+</html>

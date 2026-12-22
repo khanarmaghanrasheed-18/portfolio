@@ -1,0 +1,50 @@
+---
+import type { Exchange } from '../content/transcript';
+import { person } from '../content/links';
+import { projects } from '../content/projects';
+import { site } from '../content/site';
+import { linksFor } from '../lib/profile';
+import ProjectCard from './ProjectCard.astro';
+import TextLink from './TextLink.astro';
+
+interface Props {
+  exchange: Exchange;
+}
+const { exchange } = Astro.props;
+const cards = (exchange.cards ?? []).map((id) => projects.find((project) => project.id === id)!);
+---
+
+<li class="exchange" data-exchange data-verbs={JSON.stringify(exchange.verbs)}>
+  <div class="visitor">
+    <span class="sr-only">{site.spoken.visitor}</span>
+    <p class="bubble">{exchange.visitor}</p>
+  </div>
+  <div class="me">
+    <span class="avatar" aria-hidden="true">{person.initials}</span>
+    <span class="sr-only">{site.spoken.me}</span>
+    <div class="reply" data-reply>
+      {
+        exchange.reply.map((part) =>
+          typeof part === 'string' ? (
+            <p data-words>{part}</p>
+          ) : (
+            <ul class="links">
+              {linksFor(part.links).map(({ label, href, external }) => (
+                <li data-item>
+                  <TextLink label={label} href={href} external={external} arrow={external} />
+                </li>
+              ))}
+            </ul>
+          ),
+        )
+      }
+      {
+        cards.map((project) => (
+          <div data-card>
+            <ProjectCard project={project} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</li>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Composer from '../components/Composer.astro';
+import ExchangeItem from '../components/Exchange.astro';
+import { person } from '../content/links';
+import { site } from '../content/site';
+import { transcript } from '../content/transcript';
+---
+
+<Base>
+  <script is:inline slot="head">
+    // Hide the conversation for the replay only when we can and should animate it.
+    // If the chat script never arrives, put everything back.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('live');
+      setTimeout(function () {
+        if (!window.chatReady) document.documentElement.classList.remove('live');
+      }, 4000);
+    }
+  </script>
+
+  <p class="sr-only" aria-live="polite" data-announcer></p>
+  <main class="chat">
+    <h1 class="sr-only">{person.name}</h1>
+    <ol class="exchanges" data-exchanges tabindex="-1" aria-label={site.spoken.conversation}>
+      {transcript.map((exchange) => <ExchangeItem exchange={exchange} />)}
+    </ol>
+  </main>
+  <div data-runway></div>
+  <Composer />
+
+  <template data-thinking>
+    <p class="thinking" aria-hidden="true">
+      <span class="symbol"></span>
+      <span data-verb></span>
+    </p>
+  </template>
+</Base>
+
+<script>
+  import { startChat } from '../scripts/chat';
+  startChat();
+</script>

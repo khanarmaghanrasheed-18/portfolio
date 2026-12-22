@@ -1,0 +1,27 @@
+---
+import { site } from '../content/site';
+
+interface Props {
+  href: string;
+  label: string;
+  /** Read out before the label, for links like "repo" that need context. */
+  context?: string;
+  /** Opens in a new tab. */
+  external?: boolean;
+  /** Adds the small diagonal arrow. */
+  arrow?: boolean;
+}
+const { href, label, context, external = false, arrow = false } = Astro.props;
+---
+
+<a href={href} {...external && { target: '_blank', rel: 'noopener' }}>
+  {context && <span class="sr-only">{context}</span>}
+  {label}{
+    arrow && (
+      <svg class="arrow" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
+        <path d="M2 8 8 2M3 2h5v5" />
+      </svg>
+    )
+  }
+  {external && <span class="sr-only">{site.spoken.newTab}</span>}
+</a>
