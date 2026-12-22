@@ -146,10 +146,15 @@ svg {
 
 .site-header nav a {
   padding: 10px 0;
+  color: var(--text);
+}
+
+.site-header nav a:hover {
+  color: var(--accent);
 }
 
 .site-header [aria-current] {
-  color: var(--text);
+  text-decoration-color: var(--accent);
 }
 
 .back {
